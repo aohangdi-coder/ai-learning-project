@@ -1,26 +1,27 @@
 def create_study_plan(subjects, hours):
     if not subjects:
-        return "请至少输入一个学习科目"
+        print("请至少输入一个科目")
+        return
 
     if hours <= 0:
-        return "学习时间必须大于0"
+        print("学习时间必须大于0")
+        return
 
     time_per_subject = hours / len(subjects)
 
-    print("\n===== AI Learning Planner =====")
-    print(f"每日学习时间：{hours}小时")
-    print("\n今日学习安排：")
+    print("\n===== AI学习计划 =====")
+    print("每日学习时间：", hours, "小时")
 
     for subject in subjects:
-        print(
-            f"{subject}: "
-            f"{time_per_subject:.1f}小时"
-        )
+        print(subject, "：", round(time_per_subject, 1), "小时")
 
-    print("\n加油，今天也要进步！")
+    print("\n计划生成成功！")
 
 
 if __name__ == "__main__":
-    subjects = ["数学", "英语", "物理", "化学", "生物"]
+    subject_input = input("请输入科目，用逗号分隔：")
+    subjects = [s.strip() for s in subject_input.split(",")]
 
-    create_study_plan(subjects, 5)
+    hours = float(input("请输入每天学习几小时："))
+
+    create_study_plan(subjects, hours)
